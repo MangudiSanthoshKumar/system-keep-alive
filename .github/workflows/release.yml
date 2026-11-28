@@ -1,0 +1,42 @@
+name: Build and attach release
+
+# Runs when you publish a Release on GitHub.
+# It builds RDPKeepAlive.exe from the source in this repo and attaches it,
+# together with a SHA-256 checksum file, to that release.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Build Windows executable
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: |
+          go vet ./...
+          go build -ldflags "-H=windowsgui -s -w" -o RDPKeepAlive.exe .
+
+      - name: Create checksum
+        run: sha256sum RDPKeepAlive.exe > SHA256SUMS.txt
+
+      - name: Attach files to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            RDPKeepAlive.exe
+            SHA256SUMS.txt
