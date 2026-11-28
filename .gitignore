@@ -1,0 +1,10 @@
+# Build output
+*.exe
+*.zip
+SHA256SUMS.txt
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
