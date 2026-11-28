@@ -1,5 +1,7 @@
 # RDP Keep Alive
 
+![Screenshot](screenshot.png)
+
 A tiny, free Windows app that keeps your Remote Desktop (RDP) session from disconnecting when you're idle.
 
 It periodically nudges the mouse a few pixels (and back) and optionally taps the invisible F15 key, so Windows sees regular activity and doesn't start the idle timeout. It also stops the machine from sleeping or locking the screen while it's running.
