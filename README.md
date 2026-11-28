@@ -1,6 +1,6 @@
 # RDP Keep Alive
 
-![Screenshot](screenshot.png)
+![Screenshot](KeepAlive.PNG)
 
 A tiny, free Windows app that keeps your Remote Desktop (RDP) session from disconnecting when you're idle.
 
